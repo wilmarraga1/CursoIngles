@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaPulse — Curso de Inglés Día a Día, Diccionario, Música y Entrenamiento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">LP</div>
+        <div>
+          <div class="brand-name">LinguaPulse</div>
+          <div class="brand-sub">Inglés desde Cero • MCER A1–A2</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span>Inicio y Plan Diario</span>
+        </button>
+        <button class="nav-item" data-view="course">
+          <span class="nav-icon">📚</span>
+          <span>Curso Completo (30 Días)</span>
+        </button>
+        <button class="nav-item" data-view="training">
+          <span class="nav-icon">🎯</span>
+          <span>Entrenamiento Diario</span>
+        </button>
+        <button class="nav-item" data-view="dictionary">
+          <span class="nav-icon">📖</span>
+          <span>Diccionario Interactivo</span>
+        </button>
+        <button class="nav-item" data-view="music">
+          <span class="nav-icon">🎵</span>
+          <span>Música 80s &amp; 90s</span>
+        </button>
+        <button class="nav-item" data-view="videos">
+          <span class="nav-icon">🎬</span>
+          <span>Video-Lecciones</span>
+        </button>
+        <button class="nav-item" data-view="methodology">
+          <span class="nav-icon">🧠</span>
+          <span>Metodología del Curso</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-stats">
+        <div class="stat-pill">
+          <span class="stat-emoji">🔥</span>
+          <div>
+            <div class="stat-value" id="sidebar-streak">1 día</div>
+            <div class="stat-label">Racha actual</div>
+          </div>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-emoji">⭐</span>
+          <div>
+            <div class="stat-value" id="sidebar-xp">0 XP</div>
+            <div class="stat-label">Experiencia</div>
+          </div>
+        </div>
+        <div class="progress-mini">
+          <div class="progress-mini-header">
+            <span>Progreso del curso</span>
+            <span id="sidebar-progress-pct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="sidebar-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Bar (Mobile + Quick Controls) -->
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+        <div class="topbar-title" id="topbar-title">Inicio y Plan Diario</div>
+        <div class="topbar-actions">
+          <label class="voice-toggle" title="Velocidad de pronunciación en inglés">
+            <span>🔊 Velocidad:</span>
+            <select id="speech-rate">
+              <option value="1.0" selected>Normal (1.0x)</option>
+              <option value="0.75">Lenta (0.75x)</option>
+              <option value="0.6">Muy lenta (0.6x)</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="hero-card">
+          <div class="hero-badge" id="hero-day-badge">DÍA 1 DE 30 • MÓDULO 1</div>
+          <h1 id="hero-lesson-title">Saludos, Presentaciones y Verbo "To Be"</h1>
+          <p id="hero-lesson-desc">Aprende a saludar, presentarte y construir tus primeras oraciones reales en inglés
+            desde cero.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="btn-start-today-lesson">📘 Estudiar Lección de Hoy</button>
+            <button class="btn btn-accent" id="btn-start-today-training">🎯 Entrenar Hoy</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>📊 Tu Resumen de Aprendizaje</h3>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <div class="metric-num" id="dash-completed-days">0 / 30</div>
+                <div class="metric-txt">Días completados</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-num" id="dash-srs-due">0</div>
+                <div class="metric-txt">Tarjetas para repasar</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-num" id="dash-fav-words">0</div>
+                <div class="metric-txt">Palabras guardadas</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-num" id="dash-level">A0 → A1</div>
+                <div class="metric-txt">Nivel actual</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>💡 Palabra del Día</h3>
+              <button class="btn-icon" id="btn-wotd-audio" title="Escuchar pronunciación">🔊</button>
+            </div>
+            <div class="wotd-body" id="wotd-container">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>🗓️ Ruta de Entrenamiento Día a Día (30 Días)</h3>
+            <span class="badge-soft">Haz clic en cualquier día para estudiar o practicar</span>
+          </div>
+          <div class="day-calendar" id="dashboard-calendar">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: COURSE -->
+      <section class="view" id="view-course">
+        <div class="course-layout">
+          <div class="course-list-panel">
+            <div class="panel-header">
+              <h2>📚 Plan de Estudios (30 Días)</h2>
+              <p class="muted">Estructurado bajo el estándar internacional MCER (A1 a A2).</p>
+            </div>
+            <div id="course-modules-list" class="modules-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="lesson-detail-panel" id="lesson-detail-panel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: DAILY TRAINING -->
+      <section class="view" id="view-training">
+        <div class="training-header-bar">
+          <div>
+            <h2>🎯 Centro de Entrenamiento Diario</h2>
+            <p class="muted">Practica con Recuerdo Activo (Active Recall) y Repetición Espaciada (SRS).</p>
+          </div>
+          <div class="training-day-selector">
+            <label for="training-day-select">Lección a entrenar:</label>
+            <select id="training-day-select"></select>
+          </div>
+        </div>
+
+        <div class="training-modes-tabs">
+          <button class="mode-tab active" data-mode="flashcards">🃏 Tarjetas SRS</button>
+          <button class="mode-tab" data-mode="quiz">✅ Quiz Rápido</button>
+          <button class="mode-tab" data-mode="cloze">✍️ Escritura Activa</button>
+          <button class="mode-tab" data-mode="builder">🧩 Ordenar Frases</button>
+        </div>
+
+        <div class="training-stage card" id="training-stage">
+          <!-- Interactive exercise rendered here -->
+        </div>
+      </section>
+
+      <!-- VIEW 4: DICTIONARY -->
+      <section class="view" id="view-dictionary">
+        <div class="dict-header">
+          <div>
+            <h2>📖 Diccionario Inglés ↔ Español</h2>
+            <p class="muted">Busca en inglés o español, escucha pronunciación nativa, guarda favoritas o añade tus
+              propias palabras.</p>
+          </div>
+          <button class="btn btn-primary" id="btn-open-add-word">+ Añadir Palabra</button>
+        </div>
+
+        <div class="dict-controls card">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="dict-search"
+              placeholder="Buscar palabra en inglés o español (ej: hello, casa, work, actually)..." />
+            <button class="btn-clear" id="dict-clear-search" title="Limpiar búsqueda">✕</button>
+          </div>
+          <div class="dict-filters">
+            <select id="dict-category-filter">
+              <option value="all">Todas las categorías</option>
+            </select>
+            <select id="dict-level-filter">
+              <option value="all">Todos los niveles</option>
+              <option value="A1">Nivel A1 (Básico)</option>
+              <option value="A2">Nivel A2 (Elemental)</option>
+              <option value="Personal">Mis Palabras</option>
+            </select>
+            <button class="btn btn-outline" id="dict-fav-filter">⭐ Solo Favoritas</button>
+          </div>
+        </div>
+
+        <div class="dict-count" id="dict-count">Mostrando 0 palabras</div>
+        <div class="dict-grid" id="dict-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- VIEW 5: MUSIC 80s & 90s -->
+      <section class="view" id="view-music">
+        <div class="dict-header">
+          <div>
+            <h2>🎵 Aprende con Música en Inglés (80s &amp; 90s)</h2>
+            <p class="muted">Escucha clásicos inolvidables de los 80s y 90s con subtítulos en español por defecto y
+              opción instantánea para cambiar a inglés o modo dual.</p>
+          </div>
+          <button class="btn btn-primary" id="btn-open-add-song">+ Añadir Canción (YouTube)</button>
+        </div>
+
+        <div class="music-filters">
+          <button class="mode-tab active" data-decade="all">🎶 Todas</button>
+          <button class="mode-tab" data-decade="80s">🕹️ Años 80s</button>
+          <button class="mode-tab" data-decade="90s">📼 Años 90s</button>
+          <button class="mode-tab" data-decade="fav">⭐ Favoritas</button>
+        </div>
+
+        <div class="music-layout">
+          <div class="music-playlist-panel" id="music-playlist">
+            <!-- Populated by JS -->
+          </div>
+          <div class="music-stage-panel" id="music-stage">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: VIDEO LESSONS -->
+      <section class="view" id="view-videos">
+        <div class="dict-header">
+          <div>
+            <h2>🎬 Video-Lecciones en Formato de Aprendizaje</h2>
+            <p class="muted">Estudia videos reales de Facebook o YouTube paso a paso: escucha activa, shadowing y
+              extracción de vocabulario directo a tu diccionario.</p>
+          </div>
+          <button class="btn btn-primary" id="btn-open-add-video">+ Añadir Video</button>
+        </div>
+
+        <div class="music-layout">
+          <div class="music-playlist-panel" id="videos-playlist">
+            <!-- Populated by JS -->
+          </div>
+          <div class="music-stage-panel" id="videos-stage">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 7: METHODOLOGY -->
+      <section class="view" id="view-methodology">
+        <div class="card methodology-doc">
+          <h2>🧠 Metodología Científica del Curso</h2>
+          <p class="lead">Este aplicativo fue diseñado combinando los estándares internacionales de enseñanza de inglés
+            (Marco Común Europeo <strong>MCER / CEFR</strong>, British Council, Cambridge) con ciencia cognitiva moderna
+            aplicada a hispanohablantes.</p>
+
+          <div class="method-grid">
+            <div class="method-card">
+              <div class="method-icon">📈</div>
+              <h3>1. Progresión MCER (A0 → A1 → A2)</h3>
+              <p>Dividido en 5 módulos progresivos de 6 días (30 días en total). Comienza con supervivencia comunicativa
+                inmediata (saludos, verbo <em>to be</em>, números) y avanza paso a paso hasta presente simple, pasado,
+                futuro y conversaciones reales.</p>
+            </div>
+            <div class="method-card">
+              <div class="method-icon">🔁</div>
+              <h3>2. Repetición Espaciada (SRS)</h3>
+              <p>Basado en la curva del olvido de Ebbinghaus. Cuando calificas una tarjeta como <em>Difícil</em> o
+                <em>Otra vez</em>, el sistema la prioriza; cuando la dominas (<em>Fácil</em>), espacia su repaso
+                automáticamente.
+              </p>
+            </div>
+            <div class="method-card">
+              <div class="method-icon">⚡</div>
+              <h3>3. Recuerdo Activo (Active Recall)</h3>
+              <p>Reconocer una palabra no es igual a recordarla. Por eso el entrenamiento incluye escritura activa
+                (<em>Cloze deletion</em>) y construcción de oraciones que obligan a tu cerebro a producir inglés.</p>
+            </div>
+            <div class="method-card">
+              <div class="method-icon">🧩</div>
+              <h3>4. Bloques Léxicos (Lexical Chunks)</h3>
+              <p>En lugar de memorizar listas aisladas, aprendes frases completas listas para usar en la vida real
+                (<em>"How much is this?"</em>, <em>"I would like..."</em>), acelerando tu fluidez natural.</p>
+            </div>
+            <div class="method-card">
+              <div class="method-icon">🔊</div>
+              <h3>5. Fonética y Audio Nativo</h3>
+              <p>El inglés no se pronuncia como se escribe. Cada palabra y frase incluye audio nativo con control de
+                velocidad (1.0x, 0.75x, 0.6x), transcripción IPA y una guía aproximada para hispanohablantes.</p>
+            </div>
+            <div class="method-card">
+              <div class="method-icon">⚠️</div>
+              <h3>6. Trampas para Hispanohablantes</h3>
+              <p>Cada lección incluye alertas sobre errores típicos al traducir literalmente del español (ej. usar
+                <em>"I have 25 years"</em> en vez de <em>"I am 25 years old"</em>) y falsos amigos (<em>actually</em> ≠
+                actualmente).
+              </p>
+            </div>
+          </div>
+
+          <div class="reset-box">
+            <div>
+              <strong>Reiniciar Progreso</strong>
+              <p class="muted">Si deseas empezar el curso desde el Día 1 nuevamente, puedes reiniciar tus datos locales.
+              </p>
+            </div>
+            <button class="btn btn-danger-outline" id="btn-reset-progress">Reiniciar progreso</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Add Custom Dictionary Word -->
+  <div class="modal-overlay" id="modal-add-word">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>➕ Añadir Palabra al Diccionario</h3>
+        <button class="btn-icon" id="btn-close-modal">✕</button>
+      </div>
+      <form id="form-add-word">
+        <div class="form-group">
+          <label>Palabra o frase en inglés *</label>
+          <input type="text" id="new-word-en" required placeholder="Ej: Breakthrough" />
+        </div>
+        <div class="form-group">
+          <label>Traducción al español *</label>
+          <input type="text" id="new-word-es" required placeholder="Ej: Avance importante / descubrimiento" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Pronunciación (opcional)</label>
+            <input type="text" id="new-word-pron" placeholder="Ej: bréik-zru" />
+          </div>
+          <div class="form-group">
+            <label>Categoría</label>
+            <input type="text" id="new-word-cat" value="Personal" placeholder="Ej: Trabajo, Viajes..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Ejemplo en inglés (opcional)</label>
+          <input type="text" id="new-word-ex-en" placeholder="Ej: This is a major breakthrough." />
+        </div>
+        <div class="form-group">
+          <label>Ejemplo en español (opcional)</label>
+          <input type="text" id="new-word-ex-es" placeholder="Ej: Este es un gran avance." />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="btn-cancel-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Palabra</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Custom YouTube Song -->
+  <div class="modal-overlay" id="modal-add-song">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🎵 Añadir Canción en Inglés (YouTube)</h3>
+        <button class="btn-icon" id="btn-close-song-modal">✕</button>
+      </div>
+      <form id="form-add-song">
+        <div class="form-group">
+          <label>Título de la canción *</label>
+          <input type="text" id="new-song-title" required placeholder="Ej: Hotel California" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Artista *</label>
+            <input type="text" id="new-song-artist" required placeholder="Ej: Eagles" />
+          </div>
+          <div class="form-group">
+            <label>Década</label>
+            <select id="new-song-decade"
+              style="width:100%;padding:10px;border-radius:9px;border:1px solid var(--border);font-family:inherit">
+              <option value="80s">80s</option>
+              <option value="90s">90s</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Enlace o ID de YouTube *</label>
+          <input type="text" id="new-song-url" required placeholder="Ej: https://www.youtube.com/watch?v=..." />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="btn-cancel-song-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Canción</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Custom Learning Video -->
+  <div class="modal-overlay" id="modal-add-video">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🎬 Añadir Video de Aprendizaje</h3>
+        <button class="btn-icon" id="btn-close-video-modal">✕</button>
+      </div>
+      <form id="form-add-video">
+        <div class="form-group">
+          <label>Título de la video-lección *</label>
+          <input type="text" id="new-video-title" required placeholder="Ej: Clase de pronunciación básica" />
+        </div>
+        <div class="form-group">
+          <label>Enlace del video (Facebook o YouTube) *</label>
+          <input type="url" id="new-video-url" required
+            placeholder="https://www.facebook.com/share/v/... o https://youtu.be/..." />
+        </div>
+        <div class="form-group">
+          <label>Objetivo de aprendizaje (opcional)</label>
+          <input type="text" id="new-video-goal" placeholder="Ej: Practicar escucha y frases cotidianas" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="btn-cancel-video-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <section id="fb-video-module"
+    style="max-width:720px;margin:24px auto;padding:20px;border-radius:14px;border:1px solid #d0d7de;font-family:system-ui,sans-serif;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div>
+        <h2 style="margin:0 0 6px;">🎬 Lección por Video (en orden)</h2>
+        <p style="margin:0;color:#57606a;">Sigue los pasos en el orden del video y completa el reto de recuerdo activo.
+        </p>
+      </div>
+      <a href="https://www.facebook.com/share/v/1LAC6t3W8d/" target="_blank" rel="noopener noreferrer"
+        style="padding:10px 16px;background:#1877f2;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">
+        ▶ Abrir video en Facebook
+      </a>
+    </div>
+
+    <div id="fb-progress" style="margin:14px 0;font-size:14px;font-weight:600;color:#0969da;"></div>
+    <div id="fb-steps-container" style="display:grid;gap:14px;"></div>
+  </section>
+
+  <script>
+    function speakEnglish(text, rate = 1.0) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderFacebookVideoLesson(lesson) {
+      const container = document.getElementById("fb-steps-container");
+      const progressEl = document.getElementById("fb-progress");
+      const storageKey = `mastered_${lesson.id}`;
+      const mastered = new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));
+
+      const updateProgress = () => {
+        progressEl.textContent = `Progreso: ${mastered.size} / ${lesson.steps.length} pasos dominados`;
+      };
+
+      container.innerHTML = "";
+      lesson.steps.forEach((step) => {
+        const card = document.createElement("article");
+        card.style.cssText = "padding:16px;border:1px solid #d8dee4;border-radius:10px;background:#fff;";
+
+        const isDone = mastered.has(step.order);
+        card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong>#${step.order} · ${step.sectionTitle}</strong>
+          <span style="font-size:12px;color:#57606a;">⏱ ${step.timeRange}</span>
+        </div>
+        <p style="font-size:18px;margin:10px 0 4px;"><strong>${step.english}</strong></p>
+        <p class="fb-translation" style="margin:0 0 8px;color:#57606a;display:none;">${step.spanish} — <em>${step.tip}</em></p>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+          <button type="button" class="btn-normal">🔊 Normal (1x)</button>
+          <button type="button" class="btn-slow">🐢 Lento (0.75x)</button>
+          <button type="button" class="btn-reveal">👁 Mostrar significado</button>
+          <button type="button" class="btn-done">${isDone ? "✅ Dominado" : "⬜ Marcar dominado"}</button>
+        </div>
+
+        <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #d8dee4;">
+          <div style="font-size:13px;margin-bottom:6px;">🧠 Recuerdo activo: <strong>${step.quizPrompt}</strong></div>
+          <input type="text" class="quiz-input" placeholder="Escribe la palabra faltante..." style="padding:6px 10px;border:1px solid #d0d7de;border-radius:6px;" />
+          <button type="button" class="btn-check">Comprobar</button>
+          <span class="quiz-feedback" style="margin-left:8px;font-size:13px;"></span>
+        </div>
+      `;
+
+        card.querySelector(".btn-normal").onclick = () => speakEnglish(step.english, 1.0);
+        card.querySelector(".btn-slow").onclick = () => speakEnglish(step.english, 0.75);
+        card.querySelector(".btn-reveal").onclick = () => {
+          const tr = card.querySelector(".fb-translation");
+          tr.style.display = tr.style.display === "none" ? "block" : "none";
+        };
+        card.querySelector(".btn-done").onclick = (e) => {
+          if (mastered.has(step.order)) mastered.delete(step.order);
+          else mastered.add(step.order);
+          localStorage.setItem(storageKey, JSON.stringify([...mastered]));
+          e.target.textContent = mastered.has(step.order) ? "✅ Dominado" : "⬜ Marcar dominado";
+          updateProgress();
+        };
+        card.querySelector(".btn-check").onclick = () => {
+          const val = card.querySelector(".quiz-input").value.trim().toLowerCase();
+          const fb = card.querySelector(".quiz-feedback");
+          if (val === step.quizAnswer.toLowerCase()) {
+            fb.textContent = "✔ ¡Correcto!";
+            fb.style.color = "#1a7f37";
+          } else {
+            fb.textContent = "✖ Intenta de nuevo";
+            fb.style.color = "#cf222e";
+          }
+        };
+
+        container.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    // Llamar pasando facebookVideoLesson cuando cargue tu app:
+    // renderFacebookVideoLesson(facebookVideoLesson);
+  </script>
+
+
+  <script src="data-course.js"></script>
+  <script src="data-dictionary.js"></script>
+  <script src="data-songs.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
